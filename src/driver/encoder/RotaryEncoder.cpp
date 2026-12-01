@@ -59,6 +59,7 @@ void RotaryEncoder::Set_PPR(float PPR) {
 // Reset encoder counts
 void RotaryEncoder::Reset() {
     count = 0;
+    prev_count = 0;
 }
 
 // Display of encoder counts
