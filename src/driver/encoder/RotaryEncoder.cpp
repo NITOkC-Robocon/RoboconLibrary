@@ -51,6 +51,11 @@ void RotaryEncoder::Proccessing() {
     }
 }
 
+// Set PPR (Pulses Per Revolution)
+void RotaryEncoder::Set_PPR(float PPR) {
+    this->PPR = PPR;
+}
+
 // Reset encoder counts
 void RotaryEncoder::Reset() {
     count = 0;
@@ -59,6 +64,12 @@ void RotaryEncoder::Reset() {
 // Display of encoder counts
 int RotaryEncoder::Get_Count() {
     return (count);
+}
+
+// Display of encoder RPM
+float RotaryEncoder::Get_Rpm(float interval_ms) {
+    float rpm = (count / PPR) * (60000.0f / interval_ms);
+    return rpm;
 }
 
 // Circumference display

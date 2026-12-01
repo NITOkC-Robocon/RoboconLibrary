@@ -32,12 +32,24 @@ class RotaryEncoder {
         InterruptIn _PIN_B;
         int count;
         unsigned char pos;
+        float PPR;
         
         // count
         void Proccessing(void);
     public:
         RotaryEncoder(PinName PIN_A, PinName PIN_B);
         
+        /**
+         * @brief 分解能：PPR（Pulses Per Revolution）を設定する
+         * 
+         * <使用例>
+         * 
+         * encoder.Set_PPR(2048);
+         * 
+         * @param PPR 設定したいPPR値
+         */
+        void Set_PPR(float PPR);
+
         /**
          * @brief カウントをリセットする
          * 
@@ -57,6 +69,18 @@ class RotaryEncoder {
          * @return int カウント値
          */
         int Get_Count(void);
+
+        /**
+         * @brief RPM（Revolutions Per Minute）を取得する
+         * 
+         * <使用例>
+         * 
+         * float rpm = encoder.Get_Rpm(100);
+         * 
+         * @param interval_ms 計測間隔（ms）
+         * @return float RPM値
+         */
+        float Get_Rpm(float interval_ms);
 
         /**
          * @brief 円周を取得する
