@@ -33,7 +33,7 @@ enum PinName {
     PB_0, PB_1, PB_3, PB_4, PB_5, PB_6, PB_7,
 
     // Port F
-    PD_0, PF_1,
+    PF_0, PF_1,
 
     // 最大値
     PIN_MAX
