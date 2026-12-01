@@ -33,6 +33,7 @@ class RotaryEncoder {
         int count;
         unsigned char pos;
         float PPR;
+        int prev_count = 0;
         
         // count
         void Proccessing(void);

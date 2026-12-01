@@ -68,7 +68,10 @@ int RotaryEncoder::Get_Count() {
 
 // Display of encoder RPM
 float RotaryEncoder::Get_Rpm(float interval_ms) {
-    float rpm = (count / PPR) * (60000.0f / interval_ms);
+    int count = Get_Count();
+    float rpm = (count - prev_count) / PPR * (60000.0f / interval_ms);
+    prev_count = count;
+    
     return rpm;
 }
 
